@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Express Users</title>
+</head>
+<body>
+    <h1>Users</h1>
+    <ul id="userList"></ul>
+
+    <h2>Add User</h2>
+    <form id="userForm">
+        <input type="text" id="name" placeholder="Name" required>
+        <input type="number" id="age" placeholder="Age" required>
+        <button type="submit">Add</button>
+    </form>
+
+    <script>
+        const form = document.getElementById('userForm');
+        const userList = document.getElementById('userList');
+
+        // Kullanıcıları listele
+        async function fetchUsers() {
+            const res = await fetch('/users');
+            const users = await res.json();
+            userList.innerHTML = '';
+            users.forEach(user => {
+                const li = document.createElement('li');
+                li.textContent = `${user.name} (${user.age})`;
+                userList.appendChild(li);
+            });
+        }
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const age = document.getElementById('age').value;
+
+            await fetch('/users', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name, age })
+            });
+
+            form.reset();
+            fetchUsers();
+        });
+
+        fetchUsers();
+    </script>
+</body>
+</html>
