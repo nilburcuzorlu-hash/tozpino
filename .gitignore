@@ -205,4 +205,7 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+<<<<<<< HEAD
 node_modules
+=======
+>>>>>>> 2ce4ce9d3b68b502fe17680972837a11428983ea
